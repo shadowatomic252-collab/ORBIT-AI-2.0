@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Activity, Bell, Globe2, Orbit, Radio, Satellite, Search, Sparkles, Telescope, RefreshCw, ExternalLink } from 'lucide-react'
+import EarthTracker from './EarthTracker'
 import { getApod, getNearEarthObjects, sampleSatellites, type Apod, type Neo } from './space'
 
 type Tab = 'overview' | 'satellites' | 'missions' | 'sky'
@@ -61,7 +62,7 @@ export default function App() {
       </div>}
       {tab==='satellites' && <section className="panel"><div className="panel-head"><div><span className="eyebrow">CATALOGUE</span><h3>Satellite directory</h3></div><span className="pill">SAMPLE DATA</span></div><div className="search"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search satellites…"/></div>{filteredSatellites.map(s=><div className="list-row" key={s.norad}><Satellite size={19}/><div className="list-main"><b>{s.name}</b><small>NORAD catalogue ID: {s.norad}</small></div><span className="safe">{s.status}</span></div>)}<p className="footnote">This starter catalogue is illustrative. Real-time orbit positions and telemetry are not connected yet.</p></section>}
       {tab==='missions' && <section className="panel"><span className="eyebrow">MISSION ARCHIVE</span><h3>Mission data integration</h3><p className="muted">Mission records will be connected to verified public agency feeds in the next integration stage.</p><div className="empty">No mission feed configured yet. No mission status is being invented.</div></section>}
-      {tab==='sky' && <section className="panel"><span className="eyebrow">SKY OBSERVATORY</span><h3>Explore the universe</h3><p className="muted">The 3D scene is a visual concept preview. Interactive astronomical bodies and verified ephemeris data are planned for the next stage.</p><div className="sky-preview"><div className="star star1"/><div className="star star2"/><div className="star star3"/><div className="sun"/><div className="planet-small"/></div></section>}
+      {tab==='sky' && <section className="panel"><span className="eyebrow">SKY OBSERVATORY</span><h3>Explore the universe</h3><p className="muted">The 3D scene is a visual concept preview. Interactive astronomical bodies and verified ephemeris data are planned for the next stage.</p><EarthTracker /></section>}
       <footer>ORBIT AI 2.0 <span>Last checked: {updated||'Not yet updated'}</span><span>Data: NASA Open APIs · Demo key</span></footer>
     </main>
   </div>
