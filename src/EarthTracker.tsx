@@ -71,6 +71,12 @@ export default function EarthTracker() {
     scene.add(marker)
     const markerGlow = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffb34d, transparent: true, opacity: 0.24 }))
     scene.add(markerGlow)
+    const updateMarker = (event: Event) => {
+      const detail = (event as CustomEvent<{ x: number; y: number; z: number }>).detail
+      marker.position.set(detail.x, detail.y, detail.z)
+      markerGlow.position.set(detail.x, detail.y, detail.z)
+    }
+    window.addEventListener('orbit-iss-position', updateMarker)
     let frame = 0
     let disposed = false
     const animate = () => {
@@ -94,6 +100,7 @@ export default function EarthTracker() {
       disposed = true
       cancelAnimationFrame(frame)
       observer.disconnect()
+      window.removeEventListener('orbit-iss-position', updateMarker)
       controls.dispose()
       renderer.dispose()
       earth.geometry.dispose()
