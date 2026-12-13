@@ -1,8 +1,8 @@
 export type Neo = { id: string; name: string; close_approach_data?: { close_approach_date?: string; miss_distance?: { kilometers?: string } }[]; is_potentially_hazardous_asteroid?: boolean }
 export type Apod = { title: string; url: string; explanation: string; date: string; media_type: string }
-const NASA = 'https://api.nasa.gov/planetary'
+const NASA = 'https://api.nasa.gov'
 export async function getApod(): Promise<Apod> {
-  const response = await fetch(`${NASA}/apod?api_key=DEMO_KEY`)
+  const response = await fetch(`${NASA}/planetary/apod?api_key=DEMO_KEY`)
   if (!response.ok) throw new Error('NASA APOD is temporarily unavailable')
   return response.json()
 }
