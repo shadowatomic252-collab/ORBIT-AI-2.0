@@ -68,9 +68,9 @@ export default function EarthTracker() {
     orbit.rotation.y = 0.35
     scene.add(orbit)
     const marker = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 20), new THREE.MeshBasicMaterial({ color: 0xffc56e }))
-    scene.add(marker)
+    earth.add(marker)
     const markerGlow = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffb34d, transparent: true, opacity: 0.24 }))
-    scene.add(markerGlow)
+    earth.add(markerGlow)
     const updateMarker = (event: Event) => {
       const detail = (event as CustomEvent<{ x: number; y: number; z: number }>).detail
       marker.position.set(detail.x, detail.y, detail.z)
