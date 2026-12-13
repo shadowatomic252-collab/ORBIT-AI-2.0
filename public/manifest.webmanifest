@@ -1,0 +1,10 @@
+{
+  "name": "ORBIT AI 2.0",
+  "short_name": "ORBIT AI",
+  "description": "Interactive space research and monitoring console",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
+  "icons": []
+}
